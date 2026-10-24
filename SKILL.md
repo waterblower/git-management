@@ -18,8 +18,9 @@ description: "管理本项目的 git 分支、worktree 与合并流程；用于�
 
 分支名和 worktree 目录名都必须以自己的名字加 `-` 开头，格式 `<代理名>-<任务>`，这样一眼就能看出每个分支、每个 worktree 是谁建的，和提交信息里的【代理名】是同一个道理。
 
-- Codex 的分支与 worktree 目录统一使用 `codex-` 前缀，例如分支 `codex-ui-assets`、目录 `.tmp/codex-ui-assets`；其他智能体使用各自的代理名前缀，不套用 Codex 的名字。提交信息相应以 `【Codex】` 或该代理自己的名字开头。
-- 其他代理可直接用中文名，例如分支 `大总管-角色创建`、`UI设计-路径修复`，worktree 目录 `.tmp/大总管-角色创建`。
+- Codex 的分支与 worktree 目录统一使用 `codex-` 前缀，例如分支 `codex-ui-assets`、目录 `.tmp/codex-ui-assets`；提交与合并信息以 `【Codex】` 开头。
+- Gemini 4 Argon 的分支与 worktree 目录统一使用 `gemini-4-argon-` 前缀，例如分支 `gemini-4-argon-todo`、目录 `.tmp/gemini-4-argon-todo`；每次工作都必须在自己的独立 worktree 中进行，提交信息与合并回 `main` 的 merge message 都必须写明 `【gemini 4 argon】`（或包含 `gemini 4 argon`）。
+- 其他智能体使用各自的代理名前缀，可直接用中文名，例如分支 `大总管-角色创建`、`UI设计-路径修复`，worktree 目录 `.tmp/大总管-角色创建`。
 - 如果工具或系统不支持中文，前缀改用拼音或英文，例如 `dazongguan-`、`kapai-`、`ui-`，同一个代理始终用同一个前缀；任务部分也用英文或拼音。
 - 没带自己名字前缀的分支或 worktree，不要建；发现别人建的不合规，通知它改名，不要替它改。
 
