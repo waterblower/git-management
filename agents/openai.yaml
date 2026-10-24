@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git管理"
+  short_description: "分支与 worktree 的使用、合并到 main 的方式，以及合并后的清理"
