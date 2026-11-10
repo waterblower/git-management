@@ -39,7 +39,9 @@ description: "管理本项目的 git 分支、worktree 与合并流程；用于�
 - `.worktrees/` 存放持续使用的独立工作区，不是临时文件目录；`.tmp/` 只存预览、缓存、试玩数据等临时文件。主仓库的 `.gitignore`
   保留 `/.worktrees/`，不得把子工作区作为普通目录或嵌套仓库提交到 main。
 - 历史由每个工作区绑定分支上的 commit
-  保存，与工作区所在目录是否被主仓库忽略无关。需要保留的设计、源码和文档应按任务范围提交到自己的分支；未提交内容和被忽略的临时文件不受提交历史保护。没有用户明确确认与合并授权时，保留工作区和分支，不擅自合并或删除；推送远端仍须单独授权。
+  保存，与工作区所在目录是否被主仓库忽略无关。需要保留的设计、源码和文档应按任务范围提交到自己的分支；未提交内容和被忽略的临时文件不受提交历史保护。
+- usually, do not merge to main and keep the worktree and branch; However, if the change is so simple, it may be acceptable to merge to main automatically.
+- push to remote必须单独授权。
 
 ## 合并（线性历史与 Squash Rebase）
 
@@ -47,15 +49,15 @@ description: "管理本项目的 git 分支、worktree 与合并流程；用于�
 
 - **严禁使用 `git merge --no-ff`**。不得在 main 上生成合并提交。
 - **合并到 main 一律采用「Squash Rebase + Fast-Forward（--ff-only）」**：
-  1. 在自己的 worktree 分支中，确保改动已全部提交。
-  2. 获取并 rebase 最新的 main：`git fetch origin main; git rebase main`（如有冲突在分支内解决并验证）。
-  3. 将分支提交压缩（squash）为单一 commit。常用方法：
-     - `git reset --soft main`
-     - `git commit -m "【代理名】任务简述：详细说明"`
-  4. 切换到 main（主工作区）执行快进合并：
-     - `git merge <分支名> --ff-only`
-  5. 此时 main 的指针直接前移，历史保持完全单一直线（`git log --graph --oneline` 永远为直立单线），没有多余的合并分叉或重复
-     commit。
+    1. 在自己的 worktree 分支中，确保改动已全部提交。
+    2. 获取并 rebase 最新的 main：`git fetch origin main; git rebase main`（如有冲突在分支内解决并验证）。
+    3. 将分支提交压缩（squash）为单一 commit。常用方法：
+        - `git reset --soft main`
+        - `git commit -m "【代理名】任务简述：详细说明"`
+    4. 切换到 main（主工作区）执行快进合并：
+        - `git merge <分支名> --ff-only`
+    5. 此时 main 的指针直接前移，历史保持完全单一直线（`git log --graph --oneline` 永远为直立单线），没有多余的合并分叉或重复
+       commit。
 - 合并前遵守 AGENTS.md 的合并授权条件；告知合并内容不能代替用户明确确认。获得授权并合并后做最小必要的检查。
 
 ## 合并后必须清理
