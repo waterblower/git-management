@@ -36,12 +36,12 @@ description: "管理本项目的 git 分支、worktree 与合并流程；用于�
 
 ## 工作区位置与历史保存
 
-- `.worktrees/` 存放持续使用的独立工作区，不是临时文件目录；`.tmp/` 只存预览、缓存、试玩数据等临时文件。主仓库的 `.gitignore`
-  保留 `/.worktrees/`，不得把子工作区作为普通目录或嵌套仓库提交到 main。
+- `.worktrees/` 存放持续使用的独立工作区，不是临时文件目录；`.tmp/` 只存预览、缓存、试玩数据等临时文件。主仓库的
+  `.gitignore` 保留 `/.worktrees/`，不得把子工作区作为普通目录或嵌套仓库提交到 main。
 - 历史由每个工作区绑定分支上的 commit
   保存，与工作区所在目录是否被主仓库忽略无关。需要保留的设计、源码和文档应按任务范围提交到自己的分支；未提交内容和被忽略的临时文件不受提交历史保护。
-- usually, do not merge to main and keep the worktree and branch; However, if the change is so simple, it may be acceptable to
-  merge to main automatically.
+- usually, do not merge to main and keep the worktree and branch; However, if the change is so simple, it may be
+  acceptable to merge to main automatically.
 - push to remote必须单独授权。
 
 ## 合并（线性历史与 Squash Rebase）
@@ -57,8 +57,8 @@ description: "管理本项目的 git 分支、worktree 与合并流程；用于�
      - `git commit -m "【代理名】任务简述：详细说明"`
   4. 切换到 main（主工作区）执行快进合并：
      - `git merge <分支名> --ff-only`
-  5. 此时 main 的指针直接前移，历史保持完全单一直线（`git log --graph --oneline` 永远为直立单线），没有多余的合并分叉或重复
-     commit。
+  5. 此时 main 的指针直接前移，历史保持完全单一直线（`git log --graph --oneline`
+     永远为直立单线），没有多余的合并分叉或重复 commit。
 - 合并前遵守 AGENTS.md 的合并授权条件；告知合并内容不能代替用户明确确认。获得授权并合并后做最小必要的检查。
 
 ## 合并后必须清理
